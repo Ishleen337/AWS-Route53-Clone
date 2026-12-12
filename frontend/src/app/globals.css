@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --aws-bg-page: #f2f3f3;
+  --aws-bg-surface: #ffffff;
+  --aws-bg-surface-hover: #f8f9fa;
+  --aws-bg-header: #0f1b2a;
+  --aws-bg-subnav: #ffffff;
+  --aws-bg-input: #ffffff;
+  --aws-bg-badge: #f2f3f3;
+  --aws-border: #d5dbdb;
+  --aws-border-strong: #879596;
+  --aws-text-primary: #0f1b2a;
+  --aws-text-secondary: #414d5c;
+  --aws-text-muted: #5f6b7a;
+  --aws-blue: #0972d3;
+  --aws-blue-hover: #033160;
+  --aws-orange: #ec7211;
+  --aws-orange-hover: #eb5f07;
+  --aws-table-header: #fafafa;
+  --aws-row-selected: #f2f8fd;
+  --aws-code-bg: #f4f6f8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --aws-bg-page: #0f1b2a;
+  --aws-bg-surface: #192534;
+  --aws-bg-surface-hover: #213044;
+  --aws-bg-header: #0a121d;
+  --aws-bg-subnav: #131e2c;
+  --aws-bg-input: #0f1b2a;
+  --aws-bg-badge: #233142;
+  --aws-border: #354354;
+  --aws-border-strong: #5f6b7a;
+  --aws-text-primary: #f2f3f3;
+  --aws-text-secondary: #d1d5db;
+  --aws-text-muted: #9ba7b6;
+  --aws-blue: #539fe5;
+  --aws-blue-hover: #7bb8f0;
+  --aws-orange: #ff9900;
+  --aws-orange-hover: #ffac31;
+  --aws-table-header: #162130;
+  --aws-row-selected: #192d47;
+  --aws-code-bg: #111b27;
+}
+
+html,
+body {
+  background-color: var(--aws-bg-page);
+  color: var(--aws-text-primary);
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* AWS Cloudscape-inspired button helpers */
+.aws-btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-[4px] px-4 py-1.5 text-[14px] font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1;
+  background-color: var(--aws-blue);
+  color: #ffffff;
+}
+[data-theme="dark"] .aws-btn-primary {
+  color: #0f1b2a;
+}
+.aws-btn-primary:hover:not(:disabled) {
+  background-color: var(--aws-blue-hover);
+}
+.aws-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aws-btn-orange {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-[4px] px-4 py-1.5 text-[14px] font-bold text-white transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1;
+  background-color: var(--aws-orange);
+}
+[data-theme="dark"] .aws-btn-orange {
+  color: #0f1b2a;
+}
+.aws-btn-orange:hover:not(:disabled) {
+  background-color: var(--aws-orange-hover);
+}
+.aws-btn-orange:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aws-btn-secondary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-[4px] border px-3.5 py-1.5 text-[14px] font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1;
+  background-color: var(--aws-bg-surface);
+  border-color: var(--aws-border-strong);
+  color: var(--aws-text-primary);
+}
+.aws-btn-secondary:hover:not(:disabled) {
+  background-color: var(--aws-bg-surface-hover);
+}
+.aws-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aws-card {
+  background-color: var(--aws-bg-surface);
+  border: 1px solid var(--aws-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 1px 0 rgba(0, 28, 36, 0.08);
+}
+
+.aws-input {
+  background-color: var(--aws-bg-input);
+  border: 1px solid var(--aws-border-strong);
+  color: var(--aws-text-primary);
+  @apply rounded-[4px] px-3 py-1.5 text-[14px] transition-colors focus:outline-none;
+}
+.aws-input:focus {
+  border-color: var(--aws-blue);
+  box-shadow: 0 0 0 1px var(--aws-blue);
+}
