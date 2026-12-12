@@ -306,6 +306,19 @@ On first startup, the backend automatically seeds sample Hosted Zones (`acme-clo
 cd backend
 pytest -v
 
+## Live Deployment
+
+| Component | Deployment Link |
+|---|---|
+| **Frontend** | https://aws-route53-frontend-tawny.vercel.app/ |
+| **Backend API** | https://aws-route53-clone-production-de810edf.up.railway.app |
+| **API Documentation** | https://aws-route53-clone-production-de810edf.up.railway.app/docs |
+
+**Hosting:**
+- Frontend: Vercel
+- Backend: Railway
+- Database: Persistent SQLite on Railway
+
 # Frontend typecheck, lint & production build
 cd frontend
 npx tsc --noEmit
