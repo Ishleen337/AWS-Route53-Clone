@@ -10,7 +10,6 @@ RoutingPolicy = Literal[
 ]
 
 
-# --- Auth ---
 class LoginRequest(BaseModel):
     account_id: str = Field(default="1234-5678-9012")
     username: str = Field(..., min_length=1, max_length=128)
@@ -61,7 +60,6 @@ class VerifyOtpResponse(BaseModel):
     message: str
 
 
-# --- Hosted Zones ---
 class HostedZoneCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=253)
     description: str = Field(default="", max_length=256)
@@ -107,7 +105,6 @@ class BulkZoneIdsRequest(BaseModel):
     ids: list[str] = Field(..., min_length=1)
 
 
-# --- DNS Records ---
 class DnsRecordCreate(BaseModel):
     name: str = Field(default="", max_length=253)
     record_type: RecordType
@@ -188,7 +185,6 @@ class BindImportResponse(BaseModel):
     records: list[BindImportParsedRecord]
 
 
-# --- Dashboard & Audit ---
 class AuditLogResponse(BaseModel):
     id: str
     action: str

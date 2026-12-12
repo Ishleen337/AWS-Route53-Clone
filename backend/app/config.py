@@ -30,6 +30,8 @@ def get_email_settings() -> dict:
     resend_from = os.getenv(
         "RESEND_FROM", "AWS Route 53 Clone <onboarding@resend.dev>"
     ).strip()
+    brevo_api_key = os.getenv("BREVO_API_KEY", "").strip()
+    brevo_from = os.getenv("BREVO_FROM", "").strip() or smtp_from
     return {
         "smtp_host": smtp_host,
         "smtp_port": smtp_port,
@@ -38,4 +40,6 @@ def get_email_settings() -> dict:
         "smtp_from": smtp_from,
         "resend_api_key": resend_api_key,
         "resend_from": resend_from,
+        "brevo_api_key": brevo_api_key,
+        "brevo_from": brevo_from,
     }

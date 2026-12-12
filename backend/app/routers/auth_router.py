@@ -14,7 +14,7 @@ from app.auth import (
     create_session_token,
     get_current_user,
     hash_password,
-    utc_now_iso,
+    utc_now_iso, 
     verify_password,
 )
 from app.config import get_email_settings
@@ -109,6 +109,32 @@ def _send_otp_email_resend(
             raise RuntimeError(f"Resend API returned status {resp.status}")
 
 
+def _send_otp_email_brevo(
+    recipient: str, code: str, account_name: str, cfg: dict
+) -> None:
+    payload = json.dumps(
+        {
+            "sender": {"name": "AWS Route 53 Clone", "email": cfg["brevo_from"]},
+            "to": [{"email": recipient}],
+            "subject": f"AWS Email Verification Code: {code}",
+            "htmlContent": _build_otp_html(code, account_name),
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=payload,
+        headers={
+            "api-key": cfg["brevo_api_key"],
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        if resp.status >= 400:
+            raise RuntimeError(f"Brevo API returned status {resp.status}")
+
+
 @router.post("/send-otp", response_model=SendOtpResponse)
 def send_otp(payload: SendOtpRequest):
     email = payload.email.strip().lower()
@@ -147,6 +173,21 @@ def send_otp(payload: SendOtpRequest):
         )
 
     cfg = get_email_settings()
+
+    if cfg.get("brevo_api_key") and cfg.get("brevo_from"):
+        try:
+            _send_otp_email_brevo(email, code, payload.account_name.strip(), cfg)
+            return SendOtpResponse(
+                message=f"Verification code sent to {email}.",
+                sent_via="brevo",
+                preview_code=None,
+            )
+        except Exception as exc:
+            logger.exception("Brevo send failed: %s", exc)
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Failed to deliver verification email via Brevo. Check BREVO_API_KEY and BREVO_FROM.",
+            )
 
     if cfg["resend_api_key"]:
         try:
