@@ -256,7 +256,7 @@ export function AwsConsoleShell({
             </button>
             {servicesOpen && (
               <div
-                className="aws-card absolute left-0 top-full mt-1.5 w-[min(18rem,calc(100vw-1.5rem))] p-3 shadow-xl"
+                className="aws-card fixed inset-x-3 top-[50px] z-50 p-3 shadow-xl sm:inset-x-auto sm:absolute sm:left-0 sm:top-full sm:mt-1.5 sm:w-72"
                 style={{ color: "var(--aws-text-primary)" }}
               >
                 <div className="mb-2 flex items-center justify-between border-b pb-1.5 text-[12px] font-bold uppercase tracking-wide" style={{ borderColor: "var(--aws-border)" }}>
@@ -395,14 +395,22 @@ export function AwsConsoleShell({
             </button>
             {notifOpen && (
               <div
-                className="aws-card absolute right-0 top-full mt-1.5 w-[min(20rem,calc(100vw-1.5rem))] p-3 shadow-xl"
+                className="aws-card fixed inset-x-3 top-[50px] z-50 p-3 shadow-xl sm:inset-x-auto sm:absolute sm:right-0 sm:top-full sm:mt-1.5 sm:w-80"
                 style={{ color: "var(--aws-text-primary)" }}
               >
                 <div
-                  className="mb-2 border-b pb-1.5 text-[13px] font-bold"
+                  className="mb-2 flex items-center justify-between gap-2 border-b pb-1.5 text-[13px] font-bold"
                   style={{ borderColor: "var(--aws-border)" }}
                 >
-                  Recent Console Notifications
+                  <span className="truncate">Recent Console Notifications</span>
+                  <button
+                    type="button"
+                    onClick={() => setNotifOpen(false)}
+                    className="shrink-0 rounded p-0.5 hover:opacity-70"
+                    aria-label="Close notifications"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
                 </div>
                 {history.length === 0 ? (
                   <p
@@ -412,17 +420,19 @@ export function AwsConsoleShell({
                     No recent notifications in this session.
                   </p>
                 ) : (
-                  <div className="max-h-64 space-y-2 overflow-y-auto">
+                  <div className="max-h-[min(18rem,calc(100vh-7rem))] space-y-2 overflow-y-auto pr-0.5">
                     {history.map((h) => (
                       <div
                         key={h.id}
-                        className="rounded border p-2 text-[12px]"
+                        className="rounded border p-2.5 text-[12px]"
                         style={{ borderColor: "var(--aws-border)" }}
                       >
-                        <div className="flex items-center justify-between font-bold">
-                          <span>{h.header}</span>
+                        <div className="flex items-start justify-between gap-2 font-bold">
+                          <span className="min-w-0 break-words leading-snug">
+                            {h.header}
+                          </span>
                           <span
-                            className="text-[10px] font-normal"
+                            className="shrink-0 whitespace-nowrap pt-0.5 text-[10px] font-normal"
                             style={{ color: "var(--aws-text-muted)" }}
                           >
                             {h.createdAt}
@@ -430,7 +440,7 @@ export function AwsConsoleShell({
                         </div>
                         {h.content && (
                           <p
-                            className="mt-0.5 text-[11px]"
+                            className="mt-1 break-words text-[11px] leading-relaxed"
                             style={{ color: "var(--aws-text-muted)" }}
                           >
                             {h.content}
@@ -500,7 +510,7 @@ export function AwsConsoleShell({
 
             {accountOpen && (
               <div
-                className="aws-card absolute right-0 top-full mt-1.5 w-64 p-3 shadow-xl"
+                className="aws-card fixed inset-x-3 top-[50px] z-50 p-3 shadow-xl sm:inset-x-auto sm:absolute sm:right-0 sm:top-full sm:mt-1.5 sm:w-64"
                 style={{ color: "var(--aws-text-primary)" }}
               >
                 <div
@@ -513,7 +523,7 @@ export function AwsConsoleShell({
                   >
                     {user?.role === "root" ? "Root user" : "IAM user"}
                   </div>
-                  <div className="mt-0.5 text-[14px] font-bold">
+                  <div className="mt-0.5 break-all text-[14px] font-bold">
                     {user?.username}
                   </div>
                   <div

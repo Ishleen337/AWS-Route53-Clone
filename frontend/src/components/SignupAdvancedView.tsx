@@ -114,9 +114,9 @@ export function SignupAdvancedView({
   const [accountName, setAccountName] = useState("");
   const [code, setCode] = useState("");
   const [countdown, setCountdown] = useState(30);
-  const [sentVia, setSentVia] = useState<"smtp" | "resend" | "mock" | null>(
-    null
-  );
+  const [sentVia, setSentVia] = useState<
+    "smtp" | "resend" | "brevo" | "mock" | null
+  >(null);
   const [previewCode, setPreviewCode] = useState<string | null>(null);
   const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [sendingOtp, setSendingOtp] = useState(false);

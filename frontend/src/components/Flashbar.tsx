@@ -40,21 +40,23 @@ export function Flashbar() {
         return (
           <div
             key={msg.id}
-            className={`flex items-start justify-between gap-3 rounded-[8px] border px-4 py-3 text-white shadow-sm ${s.bg} ${s.border}`}
+            className={`flex items-start justify-between gap-3 rounded-[8px] border px-3.5 py-2.5 text-white shadow-sm sm:px-4 sm:py-3 ${s.bg} ${s.border}`}
           >
-            <div className="flex items-start gap-2.5">
+            <div className="flex min-w-0 flex-1 items-start gap-2.5">
               {s.icon}
-              <div className="text-[14px] leading-5">
-                <span className="font-bold">{msg.header}</span>
+              <div className="min-w-0 flex-1 text-[13px] leading-5 sm:text-[14px]">
+                <span className="break-words font-bold">{msg.header}</span>
                 {msg.content && (
-                  <p className="mt-0.5 text-[13px] text-white/95">{msg.content}</p>
+                  <p className="mt-0.5 break-words text-[12px] text-white/95 sm:text-[13px]">
+                    {msg.content}
+                  </p>
                 )}
               </div>
             </div>
             <button
               type="button"
               onClick={() => dismiss(msg.id)}
-              className="rounded p-0.5 text-white/85 hover:bg-white/15 hover:text-white"
+              className="shrink-0 rounded p-0.5 text-white/85 hover:bg-white/15 hover:text-white"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />

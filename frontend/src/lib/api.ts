@@ -110,7 +110,7 @@ export const api = {
   sendOtp: (payload: { email: string; account_name?: string }) =>
     apiFetch<{
       message: string;
-      sent_via: "smtp" | "resend" | "mock";
+      sent_via: "smtp" | "resend" | "brevo" | "mock";
       preview_code: string | null;
     }>("/api/auth/send-otp", {
       method: "POST",
